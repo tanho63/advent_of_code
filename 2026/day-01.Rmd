@@ -1,0 +1,57 @@
+---
+title: 'Advent Of Code: 2026-01'
+author: Tan Ho
+date: "2026-12-01"
+output:
+  github_document:
+    preserve_yaml: true
+editor_options:
+  chunk_output_type: console
+---
+
+<https://adventofcode.com/2026/day/1>
+
+```{r}
+suppressPackageStartupMessages({
+  library(tidyverse)
+  library(here)
+  library(glue)
+
+  knitr::opts_chunk$set(echo = TRUE)
+})
+
+options(scipen = 9999999)
+options(dplyr.summarise.inform = FALSE)
+```
+
+--- Data ---
+
+```{r eval = FALSE}
+# tanho63/aoc.elf
+aoc.elf::aoc_get(day = 1, year = 2026)
+```
+
+```{r}
+input_raw <- readLines(here::here("2026/day-01-input.txt"))
+input <- aoc.elf::aoc_read(day = 1, year = 2026)
+```
+
+--- Part 1 ---
+
+```{r}
+input |>
+  dplyr::count(x, sort = TRUE) |>
+  dplyr::slice(1:3) |>
+  el("x") |>
+  prod()
+```
+
+--- Part 2 ---
+
+```{r}
+input |>
+  dplyr::count(x, sort = TRUE) |>
+  dplyr::slice_tail(n = 3) |>
+  el("x") |>
+  prod()
+```
